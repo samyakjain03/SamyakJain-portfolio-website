@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import Image from 'next/image'
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -37,14 +38,19 @@ export function Navbar() {
     >
       <div className="max-w-[1280px] mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Logo - Profile Photo */}
           <motion.a
             href="#"
-            className="text-xl font-bold gradient-text"
-            whileHover={{ scale: 1.05 }}
+            className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#30363d] hover:border-[#58a6ff] transition-colors"
+            whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
-            SJ
+            <Image
+              src="/images/samyak-jain.jpeg"
+              alt="Samyak Jain"
+              fill
+              className="object-cover"
+            />
           </motion.a>
 
           {/* Desktop Navigation */}

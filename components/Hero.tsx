@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from 'framer-motion'
-import { ArrowDown, Briefcase, Mail, Sparkles } from 'lucide-react'
+import { ArrowDown, Briefcase, Mail } from 'lucide-react'
 
 export function Hero() {
   const name = "Samyak Jain"
@@ -14,22 +14,6 @@ export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
       <div className="max-w-[1100px] mx-auto w-full text-center">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#30363d] bg-[#161b22]/80 backdrop-blur-sm text-sm mb-8"
-        >
-          <motion.span 
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-2 h-2 rounded-full bg-[#3fb950]" 
-          />
-          <span className="text-[#8b949e]">Open to opportunities</span>
-          <Sparkles size={14} className="text-[#d29922]" />
-        </motion.div>
-
         {/* Name with Split Animation */}
         <div className="overflow-hidden mb-6">
           <motion.h1
@@ -145,40 +129,6 @@ export function Hero() {
             <Mail size={18} />
             <span>Get In Touch</span>
           </motion.a>
-        </motion.div>
-
-        {/* Stats with Counter Animation */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.2, duration: 0.6 }}
-          className="flex flex-wrap justify-center gap-8 md:gap-16"
-        >
-          {[
-            { value: "150+", label: "Property Partners", color: "#58a6ff" },
-            { value: "3", label: "Cities Launched", color: "#a371f7" },
-            { value: "6+", label: "National Awards", color: "#3fb950" },
-          ].map((stat, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2.4 + index * 0.1, duration: 0.5 }}
-              whileHover={{ scale: 1.1 }}
-              className="text-center cursor-default"
-            >
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 2.5 + index * 0.1, type: "spring", stiffness: 200 }}
-                className="text-4xl md:text-5xl font-bold mb-1"
-                style={{ color: stat.color }}
-              >
-                {stat.value}
-              </motion.div>
-              <div className="text-sm text-[#8b949e]">{stat.label}</div>
-            </motion.div>
-          ))}
         </motion.div>
       </div>
 
