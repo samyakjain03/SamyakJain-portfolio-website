@@ -108,8 +108,7 @@ export function About() {
                 Mission Manobal
               </h3>
               <p className="text-[#8b949e] leading-relaxed">
-                As Program Head, I spearhead youth empowerment and psychological resilience initiatives across Rajasthan with government bodies.
-              </p>
+                A statewide initiative focused on youth empowerment and mental wellbeing and as Program Head, I spearhead youth empowerment, psychological resilience initiatives nd creating meaningful social impact through community-driven efforts across Rajasthan.
             </div>
           </motion.div>
 
