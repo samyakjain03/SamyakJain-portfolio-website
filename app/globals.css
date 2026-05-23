@@ -451,3 +451,44 @@ html {
 .animate-on-scroll.animated {
   opacity: 1;
 }
+/* PREMIUM THIEB STYLE */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* REVEAL */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* CARD HOVER */
+
+.glow-hover {
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.glow-hover:hover {
+  border-color: #58a6ff;
+  box-shadow: 0 0 40px rgba(88, 166, 255, 0.15);
+  transform: translateY(-4px);
+}
