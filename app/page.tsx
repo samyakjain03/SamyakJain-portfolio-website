@@ -11,13 +11,11 @@ import { Skills } from '@/components/Skills'
 import { Insights } from '@/components/Insights'
 import { Contact } from '@/components/Contact'
 import { Footer } from '@/components/Footer'
-import { CustomCursor } from '@/components/CustomCursor'
 import { PageTransition } from '@/components/PageTransition'
 
 export default function Home() {
   return (
     <>
-      <CustomCursor />
       <PageTransition>
         <main className="relative min-h-screen bg-[#0d1117] overflow-x-hidden">
           <StarBackground />
