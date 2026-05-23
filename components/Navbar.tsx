@@ -9,7 +9,6 @@ const navLinks = [
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#awards', label: 'Awards' },
-  { href: '#endorsements', label: 'Endorsements' },
   { href: '#skills', label: 'Skills' },
   { href: '#insights', label: 'Insights' },
   { href: '#contact', label: 'Contact' },
