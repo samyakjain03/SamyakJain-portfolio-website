@@ -120,7 +120,7 @@ export function About() {
             transition={{ delay: 0.6, duration: 0.7 }}
           >
             <p className="text-[#8b949e] leading-relaxed text-lg">
-              As the Community Finance Officer at JECRC Incubation Centre, I manage corporate finance, cross-functional budgeting, and strategic resource allocation. I coordinate multi-disciplinary teams across design, outreach, and operations while driving high-value partnerships.
+              My journey is driven by innovation, leadership, and the ambition to build products that create long-term impact. Beyond entrepreneurship, I have served as a CFO & Community Finance Officer at JIC, where I managed corporate finance, strategic budgeting, and resource allocation across multiple verticals.
             </p>
             
             <motion.div
@@ -135,10 +135,10 @@ export function About() {
             >
               <div className="space-y-6">
                 <p className="text-[#8b949e] leading-relaxed">
-                  I have organized and led major entrepreneurial events including Under 25 BECon, featuring 50+ student founders, 10+ industry speakers, and 200+ attendees. I have also managed multiple campus launch events for Roomzy across Jaipur, Indore, and Bhopal.
+                  My role involved coordinating cross-functional teams spanning design, outreach, operations, and growth while fostering high-value partnerships and organizational collaboration. These experiences strengthened my ability to combine financial strategy with operational execution in fast-paced, impact-driven environments.
                 </p>
                 <p className="text-[#8b949e] leading-relaxed">
-                  My journey is defined by a relentless drive to solve complex, systemic problems through technology and community leadership. Whether mapping out SaaS infrastructure, driving financial strategy, or leveraging advanced GenAI — my goal remains: building systems that scale impact.
+                 I strongly believe in execution, resilience, and building meaningful collaborations that solve practical challenges at scale. My journey is defined by a relentless drive to solve complex systemic problems through technology, business strategy, and community leadership. Whether it is building scalable SaaS infrastructure, driving operational and financial systems, or leveraging advanced GenAI and emerging technologies, my focus remains the same creating sustainable ecosystems and scalable solutions that generate meaningful real-world impact.
                 </p>
               </div>
             </motion.div>
