@@ -99,7 +99,7 @@ export function About() {
                 Roomzy
               </h3>
               <p className="text-[#8b949e] leading-relaxed">
-                As Co-Founder & CEO, I am building the future of student housing ecosystems in India — creating transparent, tech-enabled living experiences.
+                As Co-Founder & CEO, I am reimagining the student housing ecosystem in India by building transparent, efficient, and tech-enabled living experiences designed for the next generation of students and institutions.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#161b22] border border-[#30363d] hover:border-[#a371f7]/50 transition-colors duration-300">
