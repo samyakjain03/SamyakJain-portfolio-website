@@ -5,7 +5,6 @@ import { About } from '@/components/About'
 import { Experience } from '@/components/Experience'
 import { Projects } from '@/components/Projects'
 import { Awards } from '@/components/Awards'
-import { Endorsements } from '@/components/Endorsements'
 import { Skills } from '@/components/Skills'
 import { Insights } from '@/components/Insights'
 import { Contact } from '@/components/Contact'
@@ -21,7 +20,6 @@ export default function Home() {
       <Experience />
       <Projects />
       <Awards />
-      <Endorsements />
       <Skills />
       <Insights />
       <Contact />

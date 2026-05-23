@@ -3,44 +3,57 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Trophy, Award, Star, Medal, Crown, Gem } from 'lucide-react'
+import { Trophy, Award, Star, Medal, Crown, Gem, Target } from 'lucide-react'
 
 const awards = [
   {
-    title: 'IIT Bombay Eureka 2025',
-    description: 'Pre-Zonal Round Winner | 5th Place at National Entrepreneurship Challenge Finals',
+    title: 'IIT Bombay Eureka',
+    year: '2025',
+    description: 'Pre-Zonal Round Winner | Zonal Finalist',
     icon: Trophy,
     color: '#d29922',
   },
   {
+    title: 'National Entrepreneurship Challenge (NEC)',
+    year: '2025',
+    description: 'National Finalist | Secured 4th National Rank at NEC Finals',
+    icon: Target,
+    color: '#f85149',
+  },
+  {
     title: 'IIT Delhi BECon I-Summits 2026',
+    year: '2026',
     description: 'Officially shortlisted for National Finals | Representing Roomzy among top collegiate startups in India',
     icon: Award,
     color: '#58a6ff',
   },
   {
     title: 'IIT Roorkee E-Summit 2024',
-    description: 'Zonal Winner (2nd Place Ideastorm Jaipur) | National Finalist at North India\'s largest entrepreneurial fest',
+    year: '2024',
+    description: "Zonal Winner (2nd Place Ideastorm Jaipur) | National Finalist at North India's largest entrepreneurial fest",
     icon: Star,
     color: '#a371f7',
   },
   {
     title: 'IIT Patna Startup Showdown',
+    year: '2024',
     description: 'Top 15 Finalist | Delivered live campus pitches to elite investors and industry leaders',
     icon: Medal,
     color: '#3fb950',
   },
   {
     title: 'Top 100 Youth of Rajasthan 2025',
+    year: '2025',
     description: 'Recognized by Rajasthan State Government in Startup Youth Category for exceptional entrepreneurial contributions',
     icon: Crown,
-    color: '#f85149',
+    color: '#79c0ff',
   },
   {
     title: 'Rising Rajasthan Global Investment Summit 2024',
-    description: 'Represented PropTech and student housing sector at state\'s largest global investment platform',
+    year: '2024',
+    description: "Represented Roomzy at one of Rajasthan's largest global investment platforms, networking with international policymakers and investors",
     icon: Gem,
-    color: '#79c0ff',
+    color: '#d2a8ff',
   },
 ]
 
@@ -85,12 +98,15 @@ export function Awards() {
                 />
 
                 <div className="relative z-10">
-                  {/* Icon */}
-                  <div
-                    className="w-14 h-14 rounded-lg flex items-center justify-center mb-4"
-                    style={{ backgroundColor: `${award.color}15` }}
-                  >
-                    <award.icon size={28} style={{ color: award.color }} />
+                  {/* Icon & Year */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div
+                      className="w-14 h-14 rounded-lg flex items-center justify-center"
+                      style={{ backgroundColor: `${award.color}15` }}
+                    >
+                      <award.icon size={28} style={{ color: award.color }} />
+                    </div>
+                    <span className="text-sm text-[#8b949e] font-medium">{award.year}</span>
                   </div>
 
                   {/* Title */}

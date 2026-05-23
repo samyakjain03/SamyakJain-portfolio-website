@@ -26,23 +26,52 @@ export function Hero() {
               <span className="text-[#8b949e]">Open to opportunities</span>
             </motion.div>
 
-            {/* Main Headline */}
+            {/* Main Headline - Character Reveal Animation */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight">
-              <span className="gradient-text text-balance">
-                Scaling PropTech solutions in Tier-2 cities as the CEO of Roomzy, while driving state-level mental well-being initiatives as the Director of Mission Manobal.
-              </span>
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="gradient-text text-balance inline-block"
+              >
+                {"Co-Founder & CEO @ Roomzy | Program Head @ Mission Manobal".split('').map((char, index) => (
+                  <motion.span
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 + index * 0.02, duration: 0.3 }}
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </motion.span>
             </h1>
 
-            {/* Subheadline */}
-            <p className="text-lg md:text-xl text-[#8b949e] leading-relaxed max-w-2xl text-pretty">
-              2nd-year B.Tech Information Technology student at JECRC Foundation | Co-Founder & CEO @ Roomzy | Director @ Mission Manobal | McKinsey Forward Program Selected | IIT Bombay/Delhi/Roorkee National Finalist
-            </p>
+            {/* Subheadline - Word Stagger Animation */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.5, duration: 0.5 }}
+              className="text-lg md:text-xl text-[#8b949e] leading-relaxed max-w-2xl text-pretty"
+            >
+              {"Scaling PropTech solutions in Tier-2 cities while driving state-level mental well-being initiatives".split(' ').map((word, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.6 + index * 0.08, duration: 0.3 }}
+                  className="inline-block mr-2"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </motion.p>
 
             {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
+              transition={{ delay: 2.5, duration: 0.5 }}
               className="flex flex-wrap gap-4"
             >
               <motion.a
@@ -69,7 +98,7 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
+              transition={{ delay: 2.8, duration: 0.5 }}
               className="flex flex-wrap gap-8 pt-4"
             >
               <div>
@@ -87,7 +116,7 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Floating Graphic */}
+          {/* Image Placeholder + Floating Graphic */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -112,10 +141,11 @@ export function Hero() {
                 className="absolute inset-16 border-2 border-[#a371f7]/30 rounded-full"
               />
               
-              {/* Center Photo Placeholder */}
-              <div className="absolute inset-24 rounded-full bg-gradient-to-br from-[#58a6ff] to-[#a371f7] flex items-center justify-center overflow-hidden">
-                <div className="w-full h-full bg-[#161b22] m-1 rounded-full flex items-center justify-center">
-                  <span className="text-6xl font-bold gradient-text">SJ</span>
+              {/* Center Photo Placeholder - 400x400px rounded 16px */}
+              <div className="absolute inset-[60px] rounded-2xl bg-[#1a1a1a] border-2 border-[#333333] flex items-center justify-center overflow-hidden">
+                <div className="text-center p-4">
+                  <span className="text-5xl font-bold gradient-text block mb-2">SJ</span>
+                  <span className="text-xs text-[#8b949e]">Replace with your actual photo</span>
                 </div>
               </div>
 
@@ -156,7 +186,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
+          transition={{ delay: 3, duration: 0.5 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
           <motion.div

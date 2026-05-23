@@ -3,47 +3,84 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Briefcase, Cpu, Code, Video } from 'lucide-react'
 
 const skillCategories = [
   {
     title: 'Business & Strategy',
-    icon: Briefcase,
-    color: '#58a6ff',
+    description: '7 years of entrepreneurial experience driving growth and strategy',
+    progress: 90,
     skills: [
-      'Go-to-Market Strategy',
-      'Product Management',
-      'Financial Modeling',
-      'Stakeholder Negotiation',
-      'B2B Partnerships',
-      'Public Speaking',
-      'Investor Pitching',
+      { emoji: '📈', name: 'Go-to-Market Strategy' },
+      { emoji: '🎯', name: 'Product Management' },
+      { emoji: '💰', name: 'Financial Modeling' },
+      { emoji: '🤝', name: 'Stakeholder Negotiation' },
+      { emoji: '🏢', name: 'B2B Partnerships' },
+      { emoji: '🎤', name: 'Public Speaking' },
+      { emoji: '💼', name: 'Investor Pitching' },
     ],
   },
   {
     title: 'Artificial Intelligence',
-    icon: Cpu,
-    color: '#a371f7',
+    description: 'Advanced LLM integration and prompt engineering for business optimization',
+    progress: 85,
     skills: [
-      'Advanced LLM Prompt Engineering',
-      'ChatGPT',
-      'Claude',
-      'Gemini',
-      'Data Analysis',
-      'Prompt Optimization',
+      { emoji: '🤖', name: 'Advanced LLM Prompt Engineering' },
+      { emoji: '💬', name: 'ChatGPT' },
+      { emoji: '🧠', name: 'Claude' },
+      { emoji: '🔮', name: 'Gemini' },
+      { emoji: '📊', name: 'Data Analysis' },
+      { emoji: '⚡', name: 'Prompt Optimization' },
     ],
   },
   {
     title: 'Development & Design',
-    icon: Code,
-    color: '#3fb950',
-    skills: ['SQL', 'Figma', 'Google AI Studio'],
+    description: 'Technical tools for product development and visual design',
+    progress: 70,
+    skills: [
+      { emoji: '💻', name: 'SQL' },
+      { emoji: '🎨', name: 'Figma' },
+      { emoji: '🎬', name: 'Google AI Studio' },
+      { emoji: '🔧', name: 'Notion' },
+      { emoji: '📱', name: 'Webflow' },
+    ],
   },
   {
-    title: 'Creative Content',
-    icon: Video,
-    color: '#d29922',
-    skills: ['Sora', 'CapCut', 'Microsoft Clipchamp'],
+    title: 'Creative Content & Marketing',
+    description: 'Content creation and marketing tools for brand building',
+    progress: 75,
+    skills: [
+      { emoji: '🎥', name: 'Sora' },
+      { emoji: '✂️', name: 'CapCut' },
+      { emoji: '🎬', name: 'Microsoft Clipchamp' },
+      { emoji: '📸', name: 'Canva' },
+      { emoji: '📱', name: 'Social Media Marketing' },
+    ],
+  },
+  {
+    title: 'Leadership & Operations',
+    description: 'Team management, event execution, and operational excellence',
+    progress: 88,
+    skills: [
+      { emoji: '👥', name: 'Team Leadership' },
+      { emoji: '📅', name: 'Event Management' },
+      { emoji: '🎯', name: 'Strategic Planning' },
+      { emoji: '📢', name: 'Community Building' },
+      { emoji: '🔄', name: 'Operations Management' },
+      { emoji: '💡', name: 'Problem Solving' },
+    ],
+  },
+  {
+    title: 'Entrepreneurship & Venture Building',
+    description: 'End-to-end startup building from ideation to scaling',
+    progress: 92,
+    skills: [
+      { emoji: '🚀', name: 'Startup Strategy' },
+      { emoji: '📊', name: 'Market Research' },
+      { emoji: '💡', name: 'Ideation & Validation' },
+      { emoji: '🏗️', name: 'Product-Market Fit' },
+      { emoji: '📈', name: 'Growth Hacking' },
+      { emoji: '🤝', name: 'Fundraising' },
+    ],
   },
 ]
 
@@ -68,48 +105,61 @@ export function Skills() {
             <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
           </div>
 
-          {/* Skills Grid */}
+          {/* Skills Grid - 2 columns */}
           <div className="grid md:grid-cols-2 gap-6">
             {skillCategories.map((category, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                whileHover={{ scale: 1.02 }}
-                className="p-6 rounded-lg border border-[#30363d] bg-[#161b22] card-hover"
+                transition={{ delay: index * 0.15, duration: 0.6 }}
+                whileHover={{ 
+                  scale: 1.02, 
+                  borderColor: '#58a6ff',
+                  backgroundColor: '#222222',
+                }}
+                className="p-8 rounded-2xl border border-[#222222] bg-[#1a1a1a] transition-all duration-300 hover:shadow-[0_0_30px_rgba(88,166,255,0.15)]"
               >
-                {/* Header */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: `${category.color}15` }}
-                  >
-                    <category.icon size={20} style={{ color: category.color }} />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#f0f6fc]">
-                    {category.title}
-                  </h3>
-                </div>
+                {/* Category Title */}
+                <h3 className="text-2xl font-bold text-[#f0f6fc] mb-2">
+                  {category.title}
+                </h3>
 
-                {/* Skills Tags */}
-                <div className="flex flex-wrap gap-2">
+                {/* Description */}
+                <p className="text-base text-[#a0a0a0] mb-6">
+                  {category.description}
+                </p>
+
+                {/* Skills Grid - 2 columns inside card */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                   {category.skills.map((skill, i) => (
                     <motion.span
                       key={i}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: index * 0.1 + i * 0.05, duration: 0.3 }}
-                      whileHover={{
-                        scale: 1.05,
-                        backgroundColor: `${category.color}20`,
-                        borderColor: category.color,
-                      }}
-                      className="px-3 py-1.5 text-sm rounded-full border border-[#30363d] bg-[#0d1117] text-[#8b949e] transition-colors cursor-default"
+                      transition={{ delay: index * 0.15 + i * 0.08, duration: 0.3 }}
+                      className="px-4 py-2.5 text-sm rounded-full bg-[#222222] text-[#e6e6e6] flex items-center gap-2"
                     >
-                      {skill}
+                      <span>{skill.emoji}</span>
+                      <span>{skill.name}</span>
                     </motion.span>
                   ))}
+                </div>
+
+                {/* Progress Bar */}
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-[#a0a0a0]">Expertise</span>
+                    <span className="text-[#f0f6fc] font-medium">{category.progress}%</span>
+                  </div>
+                  <div className="h-1.5 bg-[#333333] rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={isInView ? { width: `${category.progress}%` } : {}}
+                      transition={{ delay: index * 0.15 + 0.5, duration: 1, ease: 'easeOut' }}
+                      className="h-full rounded-full bg-gradient-to-r from-[#58a6ff] to-[#a371f7]"
+                    />
+                  </div>
                 </div>
               </motion.div>
             ))}

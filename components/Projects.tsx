@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { ExternalLink, Layers, TrendingUp, Calculator, Brain } from 'lucide-react'
+import { ExternalLink, Layers, TrendingUp, Calculator, Brain, Sparkles } from 'lucide-react'
 
 const projects = [
   {
@@ -15,7 +15,7 @@ const projects = [
     gradient: 'from-[#58a6ff]/20 to-[#58a6ff]/5',
   },
   {
-    title: 'Roomzy Connect (SaaS)',
+    title: 'Roomzy PMS (SaaS)',
     description: 'Developing a robust, multi-tenant property management software featuring specialized tech dashboards designed specifically for hostel owners and administrators.',
     techStack: ['SaaS', 'Product Management', 'Dashboard UI'],
     icon: TrendingUp,
@@ -23,7 +23,7 @@ const projects = [
     gradient: 'from-[#a371f7]/20 to-[#a371f7]/5',
   },
   {
-    title: 'Project NEXUS',
+    title: 'Hive',
     description: 'Engineered the comprehensive financial modeling, unit economics, and business proposal for a state-of-the-art 62-bed pilot hostel facility.',
     techStack: ['Financial Modeling', 'Business Strategy', 'Unit Economics'],
     icon: Calculator,
@@ -31,12 +31,20 @@ const projects = [
     gradient: 'from-[#3fb950]/20 to-[#3fb950]/5',
   },
   {
-    title: 'AI-Driven Academic Auditing',
+    title: 'Campus Leaders',
     description: 'Implemented advanced LLM prompt engineering techniques to execute comparative forensic audits of university examination papers (Technical Communication and Discrete Mathematics), accurately predicting academic trends.',
     techStack: ['LLM Prompt Engineering', 'AI', 'Data Analysis'],
     icon: Brain,
     color: '#d29922',
     gradient: 'from-[#d29922]/20 to-[#d29922]/5',
+  },
+  {
+    title: 'McKinsey Forward Program',
+    description: 'Selected for McKinsey & Company\'s highly competitive global learning program dedicated to equipping young leaders with world-class frameworks in strategic thinking, adaptive leadership, and complex problem-solving. Collaborating with a global cohort of exceptional young leaders.',
+    techStack: ['Strategic Thinking', 'Leadership', 'Global Program', 'McKinsey'],
+    icon: Sparkles,
+    color: '#f85149',
+    gradient: 'from-[#f85149]/20 to-[#f85149]/5',
   },
 ]
 
