@@ -1,0 +1,113 @@
+"use client"
+
+import { motion } from 'framer-motion'
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
+import { Trophy, Award, Star, Medal, Crown, Gem } from 'lucide-react'
+
+const awards = [
+  {
+    title: 'IIT Bombay Eureka 2025',
+    description: 'Pre-Zonal Round Winner | 5th Place at National Entrepreneurship Challenge Finals',
+    icon: Trophy,
+    color: '#d29922',
+  },
+  {
+    title: 'IIT Delhi BECon I-Summits 2026',
+    description: 'Officially shortlisted for National Finals | Representing Roomzy among top collegiate startups in India',
+    icon: Award,
+    color: '#58a6ff',
+  },
+  {
+    title: 'IIT Roorkee E-Summit 2024',
+    description: 'Zonal Winner (2nd Place Ideastorm Jaipur) | National Finalist at North India\'s largest entrepreneurial fest',
+    icon: Star,
+    color: '#a371f7',
+  },
+  {
+    title: 'IIT Patna Startup Showdown',
+    description: 'Top 15 Finalist | Delivered live campus pitches to elite investors and industry leaders',
+    icon: Medal,
+    color: '#3fb950',
+  },
+  {
+    title: 'Top 100 Youth of Rajasthan 2025',
+    description: 'Recognized by Rajasthan State Government in Startup Youth Category for exceptional entrepreneurial contributions',
+    icon: Crown,
+    color: '#f85149',
+  },
+  {
+    title: 'Rising Rajasthan Global Investment Summit 2024',
+    description: 'Represented PropTech and student housing sector at state\'s largest global investment platform',
+    icon: Gem,
+    color: '#79c0ff',
+  },
+]
+
+export function Awards() {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: '-100px' })
+
+  return (
+    <section id="awards" className="py-24 px-6 bg-[#0d1117]/50" ref={ref}>
+      <div className="max-w-[1280px] mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="space-y-12"
+        >
+          {/* Section Header */}
+          <div className="space-y-4">
+            <h2 className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]">
+              Awards & National Recognition
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
+          </div>
+
+          {/* Awards Grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {awards.map((award, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
+                whileHover={{ scale: 1.05, y: -4 }}
+                className="relative p-6 rounded-lg border border-[#30363d] bg-[#161b22] overflow-hidden group card-hover"
+              >
+                {/* Glow Effect */}
+                <div
+                  className="absolute -top-20 -right-20 w-40 h-40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{
+                    background: `radial-gradient(circle, ${award.color}30 0%, transparent 70%)`,
+                  }}
+                />
+
+                <div className="relative z-10">
+                  {/* Icon */}
+                  <div
+                    className="w-14 h-14 rounded-lg flex items-center justify-center mb-4"
+                    style={{ backgroundColor: `${award.color}15` }}
+                  >
+                    <award.icon size={28} style={{ color: award.color }} />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-lg font-semibold text-[#f0f6fc] mb-2">
+                    {award.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-sm text-[#8b949e] leading-relaxed">
+                    {award.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
