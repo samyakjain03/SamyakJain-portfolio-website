@@ -81,7 +81,7 @@ export function About() {
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#58a6ff] to-[#a371f7] rounded-full" />
             <div className="pl-8">
               <p className="text-xl md:text-2xl text-[#c9d1d9] leading-relaxed font-light">
-                {"Hi, I'm"} <span className="text-[#f0f6fc] font-semibold">Samyak Jain</span> — a visionary entrepreneur bridging scalable technology with real-world problems.
+                {"Hi, I'm"} <span className="text-[#f0f6fc] font-semibold">Samyak Jain</span> an entrepreneur building scalable technology with real-world problems and impact-driven ecosystems.
               </p>
             </div>
           </motion.div>
