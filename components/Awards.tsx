@@ -14,9 +14,9 @@ const awards = [
     color: '#d29922',
   },
   {
-    title: 'National Entrepreneurship Challenge (NEC)',
+    title: 'National Entrepreneurship Challenge (NEC) @ IIT Bombay',
     year: '2025',
-    description: 'National Finalist | Secured 4th National Rank at NEC Finals',
+    description: 'National Finalist | Secured 4th National Rank. 6-month-long national competition at IIT Bombay.',
     icon: Target,
     color: '#f85149',
   },
@@ -57,6 +57,21 @@ const awards = [
   },
 ]
 
+// Card stagger variants (Thieb.co style)
+const cardVariants = {
+  hidden: { opacity: 0, scale: 0.9, y: 30 },
+  visible: (i: number) => ({
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.1,
+      duration: 0.5,
+      ease: [0.19, 1, 0.22, 1],
+    },
+  }),
+}
+
 export function Awards() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
@@ -72,10 +87,20 @@ export function Awards() {
         >
           {/* Section Header */}
           <div className="space-y-4">
-            <h2 className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]"
+            >
               Awards & National Recognition
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
+            </motion.h2>
+            <motion.div
+              initial={{ width: 0 }}
+              animate={isInView ? { width: 80 } : {}}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full"
+            />
           </div>
 
           {/* Awards Grid */}
@@ -83,10 +108,12 @@ export function Awards() {
             {awards.map((award, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
+                custom={index}
+                initial="hidden"
+                animate={isInView ? "visible" : "hidden"}
+                variants={cardVariants}
                 whileHover={{ scale: 1.05, y: -4 }}
+                data-cursor="View"
                 className="relative p-6 rounded-lg border border-[#30363d] bg-[#161b22] overflow-hidden group card-hover"
               >
                 {/* Glow Effect */}
@@ -106,7 +133,15 @@ export function Awards() {
                     >
                       <award.icon size={28} style={{ color: award.color }} />
                     </div>
-                    <span className="text-sm text-[#8b949e] font-medium">{award.year}</span>
+                    <span 
+                      className="text-sm font-medium px-3 py-1 rounded-full"
+                      style={{ 
+                        backgroundColor: `${award.color}15`,
+                        color: award.color 
+                      }}
+                    >
+                      {award.year}
+                    </span>
                   </div>
 
                   {/* Title */}

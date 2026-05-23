@@ -3,17 +3,19 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { MapPin, Calendar, Building2 } from 'lucide-react'
+import { MapPin, Calendar, Building2, ExternalLink } from 'lucide-react'
+import Link from 'next/link'
 
 const experiences = [
   {
     role: 'Co-Founder & CEO',
     company: 'Roomzy',
-    date: 'February 2024 – Present',
+    companyUrl: 'https://roomzy.co.in/',
+    date: 'February 2024 - Present',
     location: 'Jaipur, India',
     description: [
       'Successfully launched and scaled operations across Jaipur, Indore, and Bhopal, fundamentally disrupting local student housing markets',
-      'Orchestrated partnerships with 120+ verified properties, listing over 150 hostels, PGs, and flats',
+      'Orchestrated partnerships with 150+ verified properties, listing hostels, PGs, and flats',
       'Leading end-to-end product development, go-to-market strategies, and user acquisition through targeted campus launches',
       'Designed and launched the Roomzy Community Programme to foster a student-run ecosystem focused on skill-building',
     ],
@@ -22,18 +24,20 @@ const experiences = [
   {
     role: 'Director & Program Head',
     company: 'Mission Manobal',
-    date: '2025 – Present',
+    companyUrl: null,
+    date: '2025 - Present',
     location: 'Rajasthan, India',
     description: [
       'Leading a prominent state-level initiative dedicated to youth empowerment and mental well-being',
-      'Collaborating closely with state government bodies to scale awareness campaigns and resilience programs across Rajasthan',
+      'Collaborating closely with Rajasthan Youth Board and state government bodies to scale awareness campaigns and resilience programs across Rajasthan',
     ],
     color: '#a371f7',
   },
   {
     role: 'Community Finance Officer (CFO)',
     company: 'JECRC Incubation Centre (JIC)',
-    date: 'October 2024 – Present',
+    companyUrl: null,
+    date: 'October 2024 - Present',
     location: 'Jaipur, India',
     description: [
       'Managing corporate finance, cross-functional budgeting, and strategic resource allocation',
@@ -42,6 +46,20 @@ const experiences = [
     color: '#3fb950',
   },
 ]
+
+// Card stagger variants (Thieb.co style)
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.15,
+      duration: 0.6,
+      ease: [0.19, 1, 0.22, 1],
+    },
+  }),
+}
 
 export function Experience() {
   const ref = useRef(null)
@@ -58,10 +76,20 @@ export function Experience() {
         >
           {/* Section Header */}
           <div className="space-y-4">
-            <h2 className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]"
+            >
               Experience
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
+            </motion.h2>
+            <motion.div
+              initial={{ width: 0 }}
+              animate={isInView ? { width: 80 } : {}}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full"
+            />
           </div>
 
           {/* Timeline */}
@@ -73,15 +101,19 @@ export function Experience() {
               {experiences.map((exp, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: index * 0.2, duration: 0.6 }}
+                  custom={index}
+                  initial="hidden"
+                  animate={isInView ? "visible" : "hidden"}
+                  variants={cardVariants}
                   className={`relative flex flex-col md:flex-row gap-8 ${
                     index % 2 === 0 ? 'md:flex-row-reverse' : ''
                   }`}
                 >
                   {/* Timeline Dot */}
-                  <div
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={isInView ? { scale: 1 } : {}}
+                    transition={{ delay: index * 0.15 + 0.3, duration: 0.3 }}
                     className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full border-4 transform -translate-x-1/2 z-10"
                     style={{
                       backgroundColor: '#0d1117',
@@ -94,6 +126,7 @@ export function Experience() {
                   <div className={`md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'} pl-8 md:pl-0`}>
                     <motion.div
                       whileHover={{ scale: 1.02 }}
+                      data-cursor="View"
                       className="p-6 rounded-lg border border-[#30363d] bg-[#161b22] card-hover"
                     >
                       {/* Header */}
@@ -102,9 +135,23 @@ export function Experience() {
                           <h3 className="text-xl font-semibold text-[#f0f6fc]">{exp.role}</h3>
                           <div className="flex items-center gap-2 mt-1">
                             <Building2 size={16} className="text-[#8b949e]" />
-                            <span style={{ color: exp.color }} className="font-medium">
-                              {exp.company}
-                            </span>
+                            {exp.companyUrl ? (
+                              <Link
+                                href={exp.companyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-cursor="Visit"
+                                className="font-medium hover:underline transition-all inline-flex items-center gap-1 group"
+                                style={{ color: exp.color }}
+                              >
+                                {exp.company}
+                                <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                              </Link>
+                            ) : (
+                              <span style={{ color: exp.color }} className="font-medium">
+                                {exp.company}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -130,6 +177,21 @@ export function Experience() {
                           </li>
                         ))}
                       </ul>
+
+                      {/* Roomzy CTA */}
+                      {exp.companyUrl && (
+                        <Link
+                          href={exp.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="Visit"
+                          className="inline-flex items-center gap-2 mt-4 text-sm font-medium hover:underline transition-all group"
+                          style={{ color: exp.color }}
+                        >
+                          Find your favorite homes at Roomzy
+                          <ExternalLink size={14} className="group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                      )}
                     </motion.div>
                   </div>
 

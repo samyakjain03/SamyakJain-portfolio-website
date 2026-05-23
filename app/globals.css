@@ -45,6 +45,9 @@
   --input: #21262d;
   --ring: #58a6ff;
   --radius: 0.375rem;
+
+  /* Thieb.co Transition Timing */
+  --ease-thieb: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 @theme inline {
@@ -81,6 +84,69 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Thieb.co Style Animations */
+@keyframes thieb-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thieb-slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes thieb-curtain-down {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes thieb-curtain-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes thieb-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes thieb-char-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -159,6 +225,23 @@
   animation: spin-slow 20s linear infinite;
 }
 
+/* Thieb.co Animation Classes */
+.animate-thieb-fade-up {
+  animation: thieb-fade-up 0.6s var(--ease-thieb) forwards;
+}
+
+.animate-thieb-slide-right {
+  animation: thieb-slide-in-right 0.6s var(--ease-thieb) forwards;
+}
+
+.animate-thieb-scale-in {
+  animation: thieb-scale-in 0.5s var(--ease-thieb) forwards;
+}
+
+.animate-thieb-char {
+  animation: thieb-char-reveal 0.4s var(--ease-thieb) forwards;
+}
+
 /* Gradient Text */
 .gradient-text {
   background: linear-gradient(135deg, #58a6ff, #a371f7);
@@ -181,16 +264,21 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Card Hover Effect */
+/* Card Hover Effect - Thieb.co Style */
 .card-hover {
-  transition: all 0.3s ease;
+  transition: all 0.4s var(--ease-thieb);
 }
 
 .card-hover:hover {
   border-color: #58a6ff;
   background: #21262d;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(88, 166, 255, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(88, 166, 255, 0.15);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }
 
 /* Scrollbar Styling */
@@ -216,4 +304,19 @@
 ::selection {
   background: rgba(88, 166, 255, 0.3);
   color: #f0f6fc;
+}
+
+/* Parallax container */
+.parallax-container {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Text balance for better readability */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
 }
