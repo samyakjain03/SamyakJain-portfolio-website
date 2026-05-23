@@ -1,3 +1,4 @@
+import SmoothScroll from "@/components/smooth-scroll"
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -27,8 +28,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-[#0d1117]">
       <body className="font-sans antialiased bg-[#0d1117] text-[#f0f6fc]">
+       <SmoothScroll>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+       </SmoothScroll>
       </body>
     </html>
   )
