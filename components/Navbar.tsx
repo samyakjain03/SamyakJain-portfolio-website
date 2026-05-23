@@ -37,20 +37,26 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           {/* Logo - Profile Photo */}
           <motion.a
             href="#"
-            className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#30363d] hover:border-[#58a6ff] transition-colors"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
+            className="relative flex items-center gap-3 group"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <Image
-              src="/images/samyak-jain.jpeg"
-              alt="Samyak Jain"
-              fill
-              className="object-cover"
-            />
+            <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-[#30363d] group-hover:ring-[#58a6ff] transition-all duration-300">
+              <Image
+                src="/images/samyak-jain.jpeg"
+                alt="Samyak Jain"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+            <div className="hidden sm:block">
+              <span className="text-[#f0f6fc] font-semibold text-lg">Samyak Jain</span>
+            </div>
           </motion.a>
 
           {/* Desktop Navigation */}

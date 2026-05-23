@@ -5,34 +5,6 @@ import { useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { ChevronDown, ChevronUp, Rocket, Users, Brain, BarChart3 } from 'lucide-react'
 
-// Line-by-line animation variants (Thieb.co style)
-const lineVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.5,
-      ease: [0.19, 1, 0.22, 1],
-    },
-  }),
-}
-
-// Card stagger variants
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.3 + i * 0.12,
-      duration: 0.5,
-      ease: [0.19, 1, 0.22, 1],
-    },
-  }),
-}
-
 export function About() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
@@ -42,160 +14,197 @@ export function About() {
     {
       icon: Rocket,
       title: 'Entrepreneurship',
-      description: 'Building Roomzy from the ground up. Expanded across 3 cities with 150+ properties, creating a transparent student housing ecosystem. Led product development, go-to-market strategy, and community building initiatives.',
+      description: 'Building Roomzy from the ground up with 150+ property partners across 3 cities.',
       color: '#58a6ff',
     },
     {
       icon: Users,
       title: 'Social Impact',
-      description: 'Driving state-level youth empowerment and mental well-being initiatives as Program Head of Mission Manobal, in collaboration with Rajasthan Youth Board and state government bodies.',
+      description: 'Leading youth empowerment initiatives across Rajasthan with government collaboration.',
       color: '#a371f7',
     },
     {
       icon: Brain,
       title: 'AI Integration',
-      description: 'Leveraging advanced LLM prompt engineering to optimize operational pipelines and automate processes.',
+      description: 'Leveraging LLMs to optimize operational pipelines and automate processes.',
       color: '#3fb950',
     },
     {
       icon: BarChart3,
       title: 'Product Management',
-      description: 'End-to-end product development for Roomzy\'s SaaS platform, user research, go-to-market strategy, and feature prioritization driving 150+ listings.',
+      description: 'End-to-end SaaS product development with user research and GTM strategy.',
       color: '#d29922',
     },
   ]
 
   return (
-    <section id="about" className="py-24 px-6" ref={ref}>
-      <div className="max-w-[1280px] mx-auto">
+    <section id="about" className="py-32 px-6" ref={ref}>
+      <div className="max-w-[900px] mx-auto">
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-          className="space-y-12"
+          transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+          className="mb-16"
         >
-          {/* Section Header */}
-          <div className="space-y-4">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5 }}
-              className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]"
-            >
-              About Me
-            </motion.h2>
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ delay: 0.2 }}
+            className="text-[#58a6ff] text-sm font-mono tracking-wider uppercase mb-4 block"
+          >
+            01 / About
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-4xl md:text-5xl font-bold text-[#f0f6fc] leading-tight"
+          >
+            Building the future of
+            <br />
+            <span className="bg-gradient-to-r from-[#58a6ff] via-[#a371f7] to-[#3fb950] bg-clip-text text-transparent">
+              student living
+            </span>
+          </motion.h2>
+        </motion.div>
+
+        {/* Bio Content */}
+        <div className="space-y-8">
+          {/* Main Introduction */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.4, duration: 0.7 }}
+            className="relative"
+          >
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#58a6ff] to-[#a371f7] rounded-full" />
+            <div className="pl-8">
+              <p className="text-xl md:text-2xl text-[#c9d1d9] leading-relaxed font-light">
+                {"Hi, I'm"} <span className="text-[#f0f6fc] font-semibold">Samyak Jain</span> — a visionary entrepreneur bridging scalable technology with real-world problems.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Description Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.5, duration: 0.7 }}
+            className="grid md:grid-cols-2 gap-6"
+          >
+            <div className="p-6 rounded-xl bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/50 transition-colors duration-300">
+              <h3 className="text-[#58a6ff] font-semibold mb-3 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#58a6ff]" />
+                Roomzy
+              </h3>
+              <p className="text-[#8b949e] leading-relaxed">
+                As Co-Founder & CEO, I am building the future of student housing ecosystems in India — creating transparent, tech-enabled living experiences.
+              </p>
+            </div>
+            <div className="p-6 rounded-xl bg-[#161b22] border border-[#30363d] hover:border-[#a371f7]/50 transition-colors duration-300">
+              <h3 className="text-[#a371f7] font-semibold mb-3 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#a371f7]" />
+                Mission Manobal
+              </h3>
+              <p className="text-[#8b949e] leading-relaxed">
+                As Program Head, I spearhead youth empowerment and psychological resilience initiatives across Rajasthan with government bodies.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Expandable Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.6, duration: 0.7 }}
+          >
+            <p className="text-[#8b949e] leading-relaxed text-lg">
+              As the Community Finance Officer at JECRC Incubation Centre, I manage corporate finance, cross-functional budgeting, and strategic resource allocation. I coordinate multi-disciplinary teams across design, outreach, and operations while driving high-value partnerships.
+            </p>
+            
             <motion.div
-              initial={{ width: 0 }}
-              animate={isInView ? { width: 80 } : {}}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full"
-            />
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Main Bio */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className={`lg:col-span-2 space-y-6 ${!expanded ? 'pb-2' : ''}`}
+              initial={false}
+              animate={{ 
+                height: expanded ? 'auto' : 0,
+                opacity: expanded ? 1 : 0,
+                marginTop: expanded ? 24 : 0,
+              }}
+              transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
+              className="overflow-hidden"
             >
-              {/* Name Introduction */}
-              <motion.p
-                custom={0}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                variants={lineVariants}
-                className="text-2xl font-semibold text-[#f0f6fc]"
-              >
-                {"Hi, I'm Samyak Jain."}
-              </motion.p>
+              <div className="space-y-6">
+                <p className="text-[#8b949e] leading-relaxed">
+                  I have organized and led major entrepreneurial events including Under 25 BECon, featuring 50+ student founders, 10+ industry speakers, and 200+ attendees. I have also managed multiple campus launch events for Roomzy across Jaipur, Indore, and Bhopal.
+                </p>
+                <p className="text-[#8b949e] leading-relaxed">
+                  My journey is defined by a relentless drive to solve complex, systemic problems through technology and community leadership. Whether mapping out SaaS infrastructure, driving financial strategy, or leveraging advanced GenAI — my goal remains: building systems that scale impact.
+                </p>
+              </div>
+            </motion.div>
 
-              {/* First Paragraph - Always Visible */}
-              <motion.p
-                custom={1}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                variants={lineVariants}
-                className="text-lg text-[#8b949e] leading-relaxed"
-              >
-                I am a visionary entrepreneur bridging the gap between scalable technology and real-world problems. As the Co-Founder and CEO of Roomzy, I am building the future of student housing ecosystems in India. Alongside my entrepreneurial ventures, I serve as the Program Head of Mission Manobal, spearheading youth empowerment and psychological resilience initiatives across Rajasthan.
-              </motion.p>
+            <motion.button
+              onClick={() => setExpanded(!expanded)}
+              whileHover={{ x: 4 }}
+              whileTap={{ scale: 0.98 }}
+              className="mt-6 inline-flex items-center gap-2 text-[#58a6ff] hover:text-[#79b8ff] transition-colors font-medium group"
+            >
+              {expanded ? (
+                <>
+                  Show less 
+                  <ChevronUp size={18} className="group-hover:-translate-y-0.5 transition-transform" />
+                </>
+              ) : (
+                <>
+                  Read more 
+                  <ChevronDown size={18} className="group-hover:translate-y-0.5 transition-transform" />
+                </>
+              )}
+            </motion.button>
+          </motion.div>
+        </div>
 
-              {/* Second Paragraph - Always Visible */}
-              <motion.p
-                custom={2}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                variants={lineVariants}
-                className="text-[#8b949e] leading-relaxed"
-              >
-                As the Community Finance Officer (CFO) at JECRC Incubation Centre, I manage corporate finance, cross-functional budgeting, and strategic resource allocation for multiple startup ventures. I coordinate multi-disciplinary teams across design, outreach, and operations while driving high-value strategic partnerships.
-              </motion.p>
-
-              {/* Expandable Section */}
+        {/* Focus Areas */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.7, duration: 0.8 }}
+          className="mt-20"
+        >
+          <h3 className="text-sm font-mono text-[#8b949e] uppercase tracking-wider mb-8">
+            Focus Areas
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {focusAreas.map((area, index) => (
               <motion.div
-                initial={false}
-                animate={{ 
-                  height: expanded ? 'auto' : 0,
-                  opacity: expanded ? 1 : 0,
+                key={area.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
+                whileHover={{ y: -4, scale: 1.02 }}
+                className="group p-5 rounded-xl bg-[#161b22] border border-[#30363d] hover:border-[#30363d] transition-all duration-300 cursor-default"
+                style={{ 
+                  boxShadow: 'none',
                 }}
-                transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
-                className="overflow-hidden"
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = area.color + '50'
+                  e.currentTarget.style.boxShadow = `0 0 20px ${area.color}15`
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#30363d'
+                  e.currentTarget.style.boxShadow = 'none'
+                }}
               >
-                <div className="space-y-4 pb-4">
-                  <p className="text-[#8b949e] leading-relaxed">
-                    I have organized and led major entrepreneurial events including Under 25 BECon, featuring 50+ student founders, 10+ industry speakers, and 200+ attendees. I have also managed multiple campus launch events for Roomzy across Jaipur, Indore, and Bhopal, student mentorship programs connecting 100+ aspiring entrepreneurs, and startup pitch competitions with Rs.50,000+ in prize money.
-                  </p>
-                  <p className="text-[#8b949e] leading-relaxed">
-                    My journey is defined by a relentless drive to solve complex, systemic problems through technology and community leadership. Whether I am mapping out SaaS infrastructure, driving financial strategy, or leveraging advanced GenAI prompting to optimize operational pipelines, my goal remains the same: building systems that scale impact.
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.button
-                onClick={() => setExpanded(!expanded)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                data-cursor={expanded ? "Less" : "More"}
-                className="inline-flex items-center gap-2 text-[#58a6ff] hover:text-[#79b8ff] transition-colors font-medium"
-              >
-                {expanded ? (
-                  <>
-                    Show less <ChevronUp size={18} />
-                  </>
-                ) : (
-                  <>
-                    Read more <ChevronDown size={18} />
-                  </>
-                )}
-              </motion.button>
-            </motion.div>
-
-            {/* Focus Area Cards */}
-            <motion.div className="space-y-4">
-              {focusAreas.map((area, index) => (
-                <motion.div
-                  key={area.title}
-                  custom={index}
-                  initial="hidden"
-                  animate={isInView ? "visible" : "hidden"}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.02, y: -4 }}
-                  data-cursor="View"
-                  className="p-6 rounded-lg border border-[#30363d] bg-[#161b22] card-hover"
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+                  style={{ backgroundColor: `${area.color}15` }}
                 >
-                  <div
-                    className="w-12 h-12 rounded-lg flex items-center justify-center mb-4"
-                    style={{ backgroundColor: `${area.color}15` }}
-                  >
-                    <area.icon size={24} style={{ color: area.color }} />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#f0f6fc] mb-2">{area.title}</h3>
-                  <p className="text-sm text-[#8b949e] leading-relaxed">{area.description}</p>
-                </motion.div>
-              ))}
-            </motion.div>
+                  <area.icon size={20} style={{ color: area.color }} />
+                </div>
+                <h4 className="text-[#f0f6fc] font-medium mb-2 text-sm">{area.title}</h4>
+                <p className="text-[#8b949e] text-xs leading-relaxed">{area.description}</p>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
