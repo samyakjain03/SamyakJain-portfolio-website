@@ -17,7 +17,6 @@ const experiences = [
       'Successfully launched and scaled operations across Jaipur, Indore, and Bhopal, fundamentally disrupting local student housing markets',
       'Orchestrated partnerships with 150+ verified properties, listing hostels, PGs, and flats',
       'Leading end-to-end product development, go-to-market strategies, and user acquisition through targeted campus launches',
-      'Designed and launched the Roomzy Community Programme to foster a student-run ecosystem focused on skill-building',
     ],
     color: '#58a6ff',
   },
