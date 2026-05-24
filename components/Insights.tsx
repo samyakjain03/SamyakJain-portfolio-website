@@ -14,7 +14,7 @@ const insights = [
   },
   {
     title: 'On PropTech & Student Housing',
-    quote: "Student housing in Tier-2 cities has been plagued by a lack of transparency for too long. At Roomzy, we aren't just giving students a place to sleep—we are building an ecosystem of trust. By successfully launching operations across Jaipur, Indore, and Bhopal, and securing over 120 verified property partnerships, we are proving that the future of PropTech must be student-first.",
+    quote: "Student housing in Tier-2 cities has been plagued by a lack of transparency for too long. At Roomzy, we aren't just giving students a place to sleep—we are building an ecosystem of trust. By successfully launching operations across Jaipur, Indore, and Bhopal, and securing over 150 verified property partnerships, we are proving that the future of PropTech must be student-first.",
     icon: Lightbulb,
     color: '#a371f7',
   },
