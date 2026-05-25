@@ -1,9 +1,9 @@
+import Preloader from "@/components/Preloader"
 import SmoothScroll from "@/components/smooth-scroll"
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import PageTransition from "@/components/page-transition"
-import Preloader from "@/components/Preloader"
 
 export const metadata: Metadata = {
   title: 'Samyak Jain | Co-Founder & CEO @ Roomzy | Director @ Mission Manobal',
