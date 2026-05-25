@@ -110,6 +110,7 @@ export function About() {
               <p className="text-[#8b949e] leading-relaxed">
                 A statewide initiative focused on youth empowerment and mental wellbeing and as Program Head, I spearhead youth empowerment, psychological resilience initiatives nd creating meaningful social impact through community-driven efforts across Rajasthan.
             </p>
+            </div>
           </motion.div>
 
           {/* Expandable Content */}
