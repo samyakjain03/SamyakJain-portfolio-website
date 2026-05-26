@@ -32,7 +32,7 @@ const projects = [
   },
   {
     title: 'Campus Leaders',
-    description: 'Roomzy's student ambassador program building a strong student-driven ecosystem across colleges. Empowers students through leadership, networking, and real-world startup exposure while driving organic brand growth.',
+    description: 'Roomzy\'s student ambassador program building a strong student-driven ecosystem across colleges. Empowers students through leadership, networking, and real-world startup exposure while driving organic brand growth.',
     techStack: ['LLM Prompt Engineering', 'AI', 'Data Analysis'],
     icon: Brain,
     color: '#d29922',
