@@ -12,7 +12,7 @@ export default function MagneticButton({ children }: { children: React.ReactNode
     const { height, width, left, top } = ref.current!.getBoundingClientRect()
     const middleX = clientX - (left + width / 2)
     const middleY = clientY - (top + height / 2)
-    // The divisor controls the "pull" strength. Lower = stronger pull.
+    // The divisor controls the "pull" strength.
     setPosition({ x: middleX * 0.2, y: middleY * 0.2 })
   }
 
@@ -27,11 +27,12 @@ export default function MagneticButton({ children }: { children: React.ReactNode
       onMouseLeave={reset}
       animate={{ x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
-      className="relative inline-block"
+      className="relative inline-block z-50"
     >
-      <button className="px-8 py-4 bg-[#161b22] border border-[#30363d] text-[#58a6ff] rounded-md font-bold uppercase tracking-widest hover:border-[#58a6ff] hover:shadow-[0_0_20px_rgba(88,166,255,0.4)] transition-colors duration-300">
-        {children}
-      </button>
+      {/* The extra styled div has been removed. 
+        Now it just directly wraps whatever button you put inside it without adding extra boxes! 
+      */}
+      {children}
     </motion.div>
   )
 }
