@@ -23,7 +23,7 @@ export function Navbar() {
             </div>
           </button>
           <div className="w-10 h-10 rounded-full overflow-hidden border border-[#30363d]">
-            <img src="public/images/profile.jpeg" alt="Samyak" className="w-full h-full object-cover" />
+            <img src="/images/profile.jpeg" alt="Samyak" className="w-full h-full object-cover" />
           </div>
         </div>
 
