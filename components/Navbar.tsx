@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 export function Navbar() {
-  const navLinks = ['About', 'Experience', 'Projects', 'Awards', 'Skills', 'Contact']
+  const navLinks = ['About', 'Experience', 'Projects', 'Awards', 'Skills']
 
   return (
     <motion.nav 
@@ -50,7 +50,7 @@ export function Navbar() {
             href="#contact"
             className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-[#58a6ff] bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-full hover:bg-[#58a6ff] hover:text-[#0d1117] transition-all duration-300 shadow-[0_0_15px_rgba(88,166,255,0.15)]"
           >
-            Deploy
+            Contact
           </Link>
         </div>
 
