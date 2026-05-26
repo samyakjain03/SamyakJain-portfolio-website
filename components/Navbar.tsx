@@ -21,7 +21,7 @@ export function Navbar() {
           <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#30363d] group-hover:border-[#58a6ff] transition-colors duration-300">
             {/* The 'object-cover' class guarantees the image never stretches or cuts off weirdly */}
             <img 
-              src="/your-image-path.jpg" // CHANGE THIS TO YOUR ACTUAL IMAGE PATH
+              src="/WhatsApp Image 2026-05-23 at 4.10.37 PM.jpeg" // CHANGE THIS TO YOUR ACTUAL IMAGE PATH
               alt="Samyak Jain" 
               className="w-10 h-10 rounded-full object-cover border border-[#30363d]"
             />
