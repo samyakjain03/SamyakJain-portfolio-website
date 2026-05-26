@@ -30,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-[#0d1117]">
       <body className="font-sans antialiased bg-[#0d1117] text-[#f0f6fc]">
+       <Preloader /> 
        <SmoothScroll>
           <PageTransition>
            {children}
