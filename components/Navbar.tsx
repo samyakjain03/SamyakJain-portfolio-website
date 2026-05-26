@@ -1,118 +1,60 @@
 "use client"
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
-
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#awards', label: 'Awards' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#insights', label: 'Insights' },
-  { href: '#contact', label: 'Contact' },
-]
+import Link from 'next/link'
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const navLinks = ['About', 'Experience', 'Projects', 'Awards', 'Skills', 'Contact']
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass border-b border-[#30363d]' : 'bg-transparent'
-      }`}
+    <motion.nav 
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl"
     >
-      <div className="max-w-[1280px] mx-auto px-6">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo - Profile Photo */}
-          <motion.a
-            href="#"
-            className="relative flex items-center gap-3 group"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-[#30363d] group-hover:ring-[#58a6ff] transition-all duration-300">
-              <Image
-                src="/images/samyak-jain.jpeg"
-                alt="Samyak Jain"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="hidden sm:block">
-              <span className="text-[#f0f6fc] font-semibold text-lg">Samyak Jain</span>
-            </div>
-          </motion.a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <motion.a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 text-sm text-[#8b949e] hover:text-[#f0f6fc] transition-colors rounded-md hover:bg-[#21262d]"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {link.label}
-              </motion.a>
-            ))}
+      <div className="flex items-center justify-between px-4 py-3 bg-[#0d1117]/60 backdrop-blur-2xl border border-[#30363d] rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        
+        {/* Left: Avatar & Identity - FIXED IMAGE RENDERING */}
+        <Link href="#top" className="flex items-center gap-3 group">
+          <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#30363d] group-hover:border-[#58a6ff] transition-colors duration-300">
+            {/* The 'object-cover' class guarantees the image never stretches or cuts off weirdly */}
+            <img 
+              src="/your-image-path.jpg" // CHANGE THIS TO YOUR ACTUAL IMAGE PATH
+              alt="Samyak Jain" 
+              className="w-full h-full object-cover"
+            />
           </div>
+          <span className="font-bold text-[#f0f6fc] group-hover:text-[#58a6ff] transition-colors tracking-wide">
+            Samyak Jain
+          </span>
+        </Link>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-[#8b949e] hover:text-[#f0f6fc] transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        {/* Center: Navigation Links */}
+        <div className="hidden md:flex items-center gap-1 px-4">
+          {navLinks.map((link) => (
+            <Link 
+              key={link} 
+              href={`#${link.toLowerCase()}`}
+              className="px-4 py-2 text-sm font-medium text-[#8b949e] hover:text-[#f0f6fc] hover:bg-[#161b22] rounded-full transition-all duration-300"
+            >
+              {link}
+            </Link>
+          ))}
         </div>
-      </div>
 
-      {/* Mobile Navigation */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glass border-t border-[#30363d]"
+        {/* Right: Quick Action */}
+        <div className="hidden md:block">
+          <Link 
+            href="#contact"
+            className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-[#58a6ff] bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-full hover:bg-[#58a6ff] hover:text-[#0d1117] transition-all duration-300 shadow-[0_0_15px_rgba(88,166,255,0.15)]"
           >
-            <div className="px-6 py-4 space-y-2">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-3 py-2 text-[#8b949e] hover:text-[#f0f6fc] hover:bg-[#21262d] rounded-md transition-colors"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            Deploy
+          </Link>
+        </div>
+
+      </div>
     </motion.nav>
   )
 }
