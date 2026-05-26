@@ -1,3 +1,4 @@
+import TerminalLogger from "@/components/TerminalLogger"
 import Preloader from "@/components/Preloader"
 import SmoothScroll from "@/components/smooth-scroll"
 import type { Metadata } from 'next'
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-[#0d1117] text-[#f0f6fc]">
        <Preloader /> 
        <CustomCursor />
+       <TerminalLogger />
        <SmoothScroll>
           <PageTransition>
            {children}
