@@ -23,7 +23,7 @@ export function Navbar() {
             <img 
               src="/your-image-path.jpg" // CHANGE THIS TO YOUR ACTUAL IMAGE PATH
               alt="Samyak Jain" 
-              className="w-full h-full object-cover"
+              className="w-10 h-10 rounded-full object-cover border border-[#30363d]"
             />
           </div>
           <span className="font-bold text-[#f0f6fc] group-hover:text-[#58a6ff] transition-colors tracking-wide">
