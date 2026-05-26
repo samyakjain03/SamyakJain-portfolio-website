@@ -24,7 +24,7 @@ const projects = [
   },
   {
     title: 'Hive',
-    description: 'Engineered the comprehensive financial modeling, unit economics, and business proposal for a state-of-the-art 62-bed pilot hostel facility.',
+    description: 'Engineered the comprehensive financial modeling, unit economics, and business proposal for a state-of-the-art 80-bed pilot hostel facility.',
     techStack: ['Financial Modeling', 'Business Strategy', 'Unit Economics'],
     icon: Calculator,
     color: '#3fb950',
@@ -32,7 +32,7 @@ const projects = [
   },
   {
     title: 'Campus Leaders',
-    description: 'Implemented advanced LLM prompt engineering techniques to execute comparative forensic audits of university examination papers (Technical Communication and Discrete Mathematics), accurately predicting academic trends.',
+    description: 'Campus Leaders is Roomzy’s student ambassador and leadership program focused on building a strong student-driven ecosystem across colleges and universities, sims to empowers students through leadership opportunities, networking, community building, and real-world startup exposure while driving organic brand growth and campus engagement.',
     techStack: ['LLM Prompt Engineering', 'AI', 'Data Analysis'],
     icon: Brain,
     color: '#d29922',
