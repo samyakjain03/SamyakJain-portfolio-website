@@ -492,3 +492,74 @@ body {
   box-shadow: 0 0 40px rgba(88, 166, 255, 0.15);
   transform: translateY(-4px);
 }
+
+
+/* =========================================
+   FUTURISTIC EFFECTS (GLITCH & CYBER GLOW)
+   ========================================= */
+
+/* 1. Glitch Text Effect on Hover */
+@keyframes glitch-anim {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+.hover-glitch {
+  transition: all 0.2s ease-in-out;
+}
+
+.hover-glitch:hover {
+  animation: glitch-anim 0.2s linear infinite;
+  color: #f0f6fc;
+  text-shadow: 3px 0px #58a6ff, -3px 0px #a371f7;
+  letter-spacing: 2px;
+}
+
+/* 2. Cyberpunk Glass Card Glow */
+.cyber-card-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cyber-card-glow::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent, 
+    rgba(88, 166, 255, 0.1), 
+    rgba(163, 113, 247, 0.5), 
+    transparent 30%
+  );
+  animation: spin 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.cyber-card-glow:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(163, 113, 247, 0.2);
+}
+
+.cyber-card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Keeps the inner content above the glowing background */
+.cyber-card-glow > * {
+  position: relative;
+  z-index: 1;
+}
