@@ -1,4 +1,4 @@
-import TerminalLogger from "@/components/TerminalLogger"
+import TerminalLogger from "../components/TerminalLogger"
 import Preloader from "@/components/Preloader"
 import SmoothScroll from "@/components/smooth-scroll"
 import type { Metadata } from 'next'
