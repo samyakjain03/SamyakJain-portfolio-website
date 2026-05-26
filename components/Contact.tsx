@@ -30,7 +30,7 @@ export function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'samyak@roomzy.co.in',
+      value: 'samyakj3006@gmail.com',
       href: 'mailto:samyakj@gmail.com',
     },
     {
