@@ -7,16 +7,11 @@ export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Lock the website from scrolling while the animation plays
     document.body.style.overflow = "hidden"
-
     const timer = setTimeout(() => {
       setIsLoading(false)
-      // Unlock the scrolling once the animation finishes
       document.body.style.overflow = ""
     }, 2500)
-
-    // Cleanup in case the component unmounts early
     return () => {
       clearTimeout(timer)
       document.body.style.overflow = ""
@@ -30,8 +25,18 @@ export default function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
-          /* Upgraded classes: Forces the preloader to cover 100% of the screen and gives it a massive z-index */
-          className="fixed top-0 left-0 w-screen h-[100dvh] z-[9999999] flex items-center justify-center bg-[#0d1117]"
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            zIndex: 2147483647, /* The maximum possible z-index in CSS */
+            backgroundColor: "#0d1117",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center"
+          }}
         >
           <motion.div
             initial={{ clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
