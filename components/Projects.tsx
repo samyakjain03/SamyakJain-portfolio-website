@@ -1,7 +1,6 @@
 "use client"
 
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { ExternalLink, Layers, TrendingUp, Calculator, Brain, Sparkles } from 'lucide-react'
 
@@ -12,7 +11,6 @@ const projects = [
     techStack: ['Product Strategy', 'Market Research', 'SaaS'],
     icon: Layers,
     color: '#58a6ff',
-    gradient: 'from-[#58a6ff]/20 to-[#58a6ff]/5',
   },
   {
     title: 'Roomzy PMS (SaaS)',
@@ -20,7 +18,6 @@ const projects = [
     techStack: ['SaaS', 'Product Management', 'Dashboard UI'],
     icon: TrendingUp,
     color: '#a371f7',
-    gradient: 'from-[#a371f7]/20 to-[#a371f7]/5',
   },
   {
     title: 'Hive',
@@ -28,23 +25,20 @@ const projects = [
     techStack: ['Financial Modeling', 'Business Strategy', 'Unit Economics'],
     icon: Calculator,
     color: '#3fb950',
-    gradient: 'from-[#3fb950]/20 to-[#3fb950]/5',
   },
   {
     title: 'Campus Leaders',
-    description: 'Roomzy\'s student ambassador program building a strong student-driven ecosystem across colleges. Empowers students through leadership, networking, and real-world startup exposure while driving organic brand growth.',
+    description: "Roomzy's student ambassador program building a strong student-driven ecosystem across colleges. Empowers students through leadership, networking, and real-world startup exposure while driving organic brand growth.",
     techStack: ['LLM Prompt Engineering', 'AI', 'Data Analysis'],
     icon: Brain,
     color: '#d29922',
-    gradient: 'from-[#d29922]/20 to-[#d29922]/5',
   },
   {
     title: 'McKinsey Forward Program',
-    description: 'Selected for McKinsey & Company\'s highly competitive global learning program dedicated to equipping young leaders with world-class frameworks in strategic thinking, adaptive leadership, and complex problem-solving. Collaborating with a global cohort of exceptional young leaders.',
+    description: 'Selected for McKinsey & Company\'s highly competitive global learning program dedicated to equipping young leaders with world-class frameworks in strategic thinking, adaptive leadership, and complex problem-solving.',
     techStack: ['Strategic Thinking', 'Leadership', 'Global Program', 'McKinsey'],
     icon: Sparkles,
     color: '#f85149',
-    gradient: 'from-[#f85149]/20 to-[#f85149]/5',
   },
 ]
 
@@ -53,7 +47,7 @@ export function Projects() {
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="projects" className="py-24 px-6" ref={ref}>
+    <section id="projects" className="py-24 px-6 relative" ref={ref}>
       <div className="max-w-[1280px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -61,15 +55,11 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="space-y-12"
         >
-          {/* Section Header */}
           <div className="space-y-4">
-            <h2 className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]">
-              Projects & Initiatives
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-semibold text-[#f0f6fc]">Projects & Initiatives</h2>
             <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
           </div>
 
-          {/* Projects Grid */}
           <div className="grid md:grid-cols-2 gap-6">
             {projects.map((project, index) => (
               <motion.div
@@ -77,44 +67,32 @@ export function Projects() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: index * 0.1, duration: 0.6 }}
-                whileHover={{ scale: 1.02, y: -4 }}
-                className="group relative p-6 rounded-lg border border-[#30363d] bg-[#161b22] overflow-hidden card-hover"
+                className="group relative p-[1px] rounded-2xl bg-gradient-to-b from-[#30363d] to-transparent hover:from-[#58a6ff]/50 hover:to-[#a371f7]/50 transition-all duration-500"
               >
-                {/* Background Gradient */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-
-                <div className="relative z-10">
-                  {/* Icon */}
-                  <div
-                    className="w-12 h-12 rounded-lg flex items-center justify-center mb-4"
-                    style={{ backgroundColor: `${project.color}15` }}
-                  >
-                    <project.icon size={24} style={{ color: project.color }} />
+                <div className="relative p-8 rounded-[15px] bg-[#0d1117] h-full">
+                  {/* Icon & External Link */}
+                  <div className="flex justify-between items-start mb-6">
+                    <div 
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `${project.color}10` }}
+                    >
+                      <project.icon size={24} style={{ color: project.color }} />
+                    </div>
+                    <ExternalLink size={18} className="text-[#8b949e] opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
 
-                  {/* Title */}
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xl font-semibold text-[#f0f6fc] group-hover:text-[#58a6ff] transition-colors">
-                      {project.title}
-                    </h3>
-                    <ExternalLink
-                      size={18}
-                      className="text-[#8b949e] group-hover:text-[#58a6ff] transition-colors opacity-0 group-hover:opacity-100"
-                    />
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-[#8b949e] text-sm leading-relaxed mb-4">
+                  {/* Title & Description */}
+                  <h3 className="text-xl font-bold text-[#f0f6fc] mb-3 group-hover:text-[#58a6ff] transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-[#8b949e] text-sm leading-relaxed mb-6">
                     {project.description}
                   </p>
 
                   {/* Tech Stack */}
                   <div className="flex flex-wrap gap-2">
                     {project.techStack.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 text-xs rounded-full border border-[#30363d] bg-[#0d1117] text-[#8b949e]"
-                      >
+                      <span key={i} className="px-3 py-1 text-xs rounded-md bg-[#161b22] text-[#8b949e] border border-[#30363d]">
                         {tech}
                       </span>
                     ))}
