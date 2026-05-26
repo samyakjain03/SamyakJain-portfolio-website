@@ -1,3 +1,4 @@
+import AuroraBackground from "@/components/AuroraBackground"
 import Preloader from "@/components/Preloader"
 import SmoothScroll from "@/components/smooth-scroll"
 import type { Metadata } from 'next'
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" className="bg-[#0d1117]">
       <body className="font-sans antialiased bg-[#0d1117] text-[#f0f6fc]">
        <Preloader /> 
+       <AuroraBackground />
        <CustomCursor />
        <SmoothScroll>
           <PageTransition>
