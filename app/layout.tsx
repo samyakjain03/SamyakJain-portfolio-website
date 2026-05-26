@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import PageTransition from "@/components/page-transition"
+import CustomCursor from "@/components/CustomCursor"
 
 export const metadata: Metadata = {
   title: 'Samyak Jain | Co-Founder & CEO @ Roomzy | Director @ Mission Manobal',
