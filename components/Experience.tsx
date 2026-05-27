@@ -8,10 +8,10 @@ import Link from 'next/link'
 
 const experiences = [
   {
-    role: 'Co-Founder & CEO',
+    role: 'Co-Founder & CEO',              date: 'February 2024 - Present',
     company: 'Roomzy',
     companyUrl: 'https://roomzy.co.in/',
-    date: 'February 2024 - Present',
+  
     location: 'Jaipur, India',
     description: [
       'Successfully launched and scaled operations across Jaipur, Indore, and Bhopal, fundamentally disrupting local student housing markets',
