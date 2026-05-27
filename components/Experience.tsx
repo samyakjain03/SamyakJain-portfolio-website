@@ -20,18 +20,7 @@ const experiences = [
     ],
     color: '#58a6ff',
   },
-  {
-    role: 'Director & Program Head',
-    company: 'Mission Manobal',
-    companyUrl: null,
-    date: '2025 - Present',
-    location: 'Rajasthan, India',
-    description: [
-      'Leading a prominent state-level initiative dedicated to youth empowerment and mental well-being',
-      'Collaborating closely with Rajasthan Youth Board and state government bodies to scale awareness campaigns and resilience programs across Rajasthan',
-    ],
-    color: '#a371f7',
-  },
+
   {
     role: 'Community Finance Officer (CFO)',
     company: 'JECRC Incubation Centre (JIC)',
@@ -43,6 +32,19 @@ const experiences = [
       'Coordinating multi-disciplinary teams across design, outreach, and operations while driving strategic partnerships',
     ],
     color: '#3fb950',
+  },
+
+    {
+    role: 'Director & Program Head',
+    company: 'Mission Manobal',
+    companyUrl: null,
+    date: '2025 - Present',
+    location: 'Rajasthan, India',
+    description: [
+      'Leading a prominent state-level initiative dedicated to youth empowerment and mental well-being',
+      'Collaborating closely with Rajasthan Youth Board and state government bodies to scale awareness campaigns and resilience programs across Rajasthan',
+    ],
+    color: '#a371f7',
   },
 ]
 
