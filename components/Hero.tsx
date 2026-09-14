@@ -1,11 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AuroraBackground } from "./AuroraBackground";
-import { MagneticButton } from "./MagneticButton";
+// Removed the {} to use Default Imports for these components
+import AuroraBackground from "./AuroraBackground"; 
+import MagneticButton from "./MagneticButton";
 import Link from "next/link";
 
-export default function Hero() {
+// Changed back to a Named Export so app/page.tsx doesn't break
+export function Hero() {
   const container = {
     hidden: { opacity: 0 },
     show: {
