@@ -46,9 +46,9 @@ const projects = [
     title: 'KrishiRakshak',
     description: 'A field-deployable, offline-first smart farming assistant using Edge AI and IoT sensor fusion for early disease and water stress detection.',
     techStack: ['Python', 'TensorFlow Lite', 'IoT Edge AI'],
-  /*  liveLink: "https://krishirakshak.ai.studio/",
+    /* liveLink: "https://krishirakshak.ai.studio/",
     githubLink: "",
-   // pptLink: "https://your-ppt-link.com",*/
+    // pptLink: "https://your-ppt-link.com",*/
     icon: Sprout,
     color: '#10b981'
   },
@@ -60,7 +60,7 @@ const projects = [
     githubLink: "https://github.com/your-username/shieldx",
     //pptLink: "https://your-ppt-link.com",*/
     icon: Shield,
-    color: '#3b82f6' // Blue 
+    color: '#3b82f6' 
   },
 ]
 
@@ -82,7 +82,7 @@ export function Projects() {
             <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
           </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {projects.map((project, index) => {
               
               // We define the card's inner content first so it stays clean
@@ -142,38 +142,6 @@ export function Projects() {
                 </motion.div>
               );
             })}
-          </div>
-                <div className="relative p-8 rounded-[15px] bg-[#0d1117] h-full">
-                  {/* Icon & External Link */}
-                  <div className="flex justify-between items-start mb-6">
-                    <div 
-                      className="w-12 h-12 rounded-xl flex items-center justify-center"
-                      style={{ backgroundColor: `${project.color}10` }}
-                    >
-                      <project.icon size={24} style={{ color: project.color }} />
-                    </div>
-                    <ExternalLink size={18} className="text-[#8b949e] opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-
-                  {/* Title & Description */}
-                  <h3 className="text-xl font-bold text-[#f0f6fc] mb-3 group-hover:text-[#58a6ff] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-[#8b949e] text-sm leading-relaxed mb-6">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech, i) => (
-                      <span key={i} className="px-3 py-1 text-xs rounded-md bg-[#161b22] text-[#8b949e] border border-[#30363d]">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
           </div>
         </motion.div>
       </div>
