@@ -2,7 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { ExternalLink, Github, Presentation, TrendingUp, Users, Sprout, Shield, Layers, Calculator } from "lucide-react";
+import { ExternalLink, Github, Presentation, TrendingUp, Users, Sprout, Shield, Layers, Calculator, Brain } from "lucide-react";
 
 const projects = [
   {
