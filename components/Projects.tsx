@@ -45,7 +45,7 @@ const projects = [
   {
     title: 'KrishiRakshak',
     description: 'A field-deployable, offline-first smart farming assistant using Edge AI and IoT sensor fusion for early disease and water stress detection.',
-    technologies: ['Python', 'TensorFlow Lite', 'IoT Edge AI'],
+    techStack: ['Python', 'TensorFlow Lite', 'IoT Edge AI'],
   /*  liveLink: "https://krishirakshak.ai.studio/",
     githubLink: "",
    // pptLink: "https://your-ppt-link.com",*/
@@ -55,7 +55,7 @@ const projects = [
   {
    title: 'ShieldX' ,
     description: 'An explainable provenance and root-cause verification engine for software supply chains. Detects evidence tampering and localizes faults without executing artifacts.',
-    technologies: ['Python', 'Cryptography', 'Pytest'],
+    techStack: ['Python', 'Cryptography', 'Pytest'],
     /*liveLink: "https://your-shieldx-link.com",
     githubLink: "https://github.com/your-username/shieldx",
     //pptLink: "https://your-ppt-link.com",*/
