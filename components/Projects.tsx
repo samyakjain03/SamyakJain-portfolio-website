@@ -82,15 +82,67 @@ export function Projects() {
             <div className="w-20 h-1 bg-gradient-to-r from-[#58a6ff] to-[#a371f7] rounded-full" />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                className="group relative p-[1px] rounded-2xl bg-gradient-to-b from-[#30363d] to-transparent hover:from-[#58a6ff]/50 hover:to-[#a371f7]/50 transition-all duration-500"
-              >
+        <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project, index) => {
+              
+              // We define the card's inner content first so it stays clean
+              const CardContent = (
+                <div className="relative p-8 rounded-[15px] bg-[#0d1117] h-full cursor-pointer">
+                  {/* Icon & External Link */}
+                  <div className="flex justify-between items-start mb-6">
+                    <div 
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `${project.color}10` }}
+                    >
+                      <project.icon size={24} style={{ color: project.color }} />
+                    </div>
+                    {/* Only show the hover icon IF a link actually exists */}
+                    {project.liveLink && (
+                      <ExternalLink size={18} className="text-[#8b949e] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    )}
+                  </div>
+
+                  {/* Title & Description */}
+                  <h3 className="text-xl font-bold text-[#f0f6fc] mb-3 group-hover:text-[#58a6ff] transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-[#8b949e] text-sm leading-relaxed mb-6">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.techStack.map((tech, i) => (
+                      <span key={i} className="px-3 py-1 text-xs rounded-md bg-[#161b22] text-[#8b949e] border border-[#30363d]">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: index * 0.1, duration: 0.6 }}
+                  className="group relative p-[1px] rounded-2xl bg-gradient-to-b from-[#30363d] to-transparent hover:from-[#58a6ff]/50 hover:to-[#a371f7]/50 transition-all duration-500"
+                >
+                  {/* THE MAGIC: If a liveLink exists, wrap the card in a clickable anchor tag */}
+                  {project.liveLink ? (
+                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="block h-full">
+                      {CardContent}
+                    </a>
+                  ) : (
+                    <div className="block h-full">
+                      {CardContent}
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
                 <div className="relative p-8 rounded-[15px] bg-[#0d1117] h-full">
                   {/* Icon & External Link */}
                   <div className="flex justify-between items-start mb-6">
