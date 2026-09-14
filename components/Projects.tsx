@@ -9,6 +9,7 @@ const projects = [
     title: 'Roomzy Intelligence Lab',
     description: 'Architecting the transition of Roomzy from a standard housing aggregator into a holistic student development platform, utilizing advanced market disruption playbooks.',
     techStack: ['Product Strategy', 'Market Research', 'SaaS'],
+    liveLink: "https://roomzy-psi.vercel.app/",
     icon: Layers,
     color: '#58a6ff',
   },
@@ -16,6 +17,7 @@ const projects = [
     title: 'Roomzy PMS (SaaS)',
     description: 'Developing a robust, multi-tenant property management software featuring specialized tech dashboards designed specifically for hostel owners and administrators.',
     techStack: ['SaaS', 'Product Management', 'Dashboard UI'],
+    liveLink: "https://roomzypms.ai.studio/",
     icon: TrendingUp,
     color: '#a371f7',
   },
@@ -39,6 +41,26 @@ const projects = [
     techStack: ['Strategic Thinking', 'Leadership', 'Global Program', 'McKinsey'],
     icon: Sparkles,
     color: '#f85149',
+  },
+  {
+    title: 'KrishiRakshak',
+    description: 'A field-deployable, offline-first smart farming assistant using Edge AI and IoT sensor fusion for early disease and water stress detection.',
+    technologies: ['Python', 'TensorFlow Lite', 'IoT Edge AI'],
+  /*  liveLink: "https://krishirakshak.ai.studio/",
+    githubLink: "",
+   // pptLink: "https://your-ppt-link.com",*/
+    icon: Sprout,
+    color: '#10b981'
+  },
+  {
+   title: 'ShieldX' ,
+    description: 'An explainable provenance and root-cause verification engine for software supply chains. Detects evidence tampering and localizes faults without executing artifacts.',
+    technologies: ['Python', 'Cryptography', 'Pytest'],
+    /*liveLink: "https://your-shieldx-link.com",
+    githubLink: "https://github.com/your-username/shieldx",
+    //pptLink: "https://your-ppt-link.com",*/
+    icon: Shield,
+    color: '#3b82f6' // Blue 
   },
 ]
 
