@@ -2,8 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { ExternalLink, Github, Presentation, TrendingUp, Users, Sprout, Shield } from "lucide-react";
-
+import { ExternalLink, Github, Presentation, TrendingUp, Users, Sprout, Shield, Layers } from "lucide-react";
 const projects = [
   {
     title: 'Roomzy Intelligence Lab',
