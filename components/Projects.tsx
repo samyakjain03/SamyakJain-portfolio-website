@@ -17,7 +17,7 @@ const projects = [
     title: 'Roomzy PMS (SaaS)',
     description: 'Developing a robust, multi-tenant property management software featuring specialized tech dashboards designed specifically for hostel owners and administrators.',
     techStack: ['SaaS', 'Product Management', 'Dashboard UI'],
-    liveLink: "https://roomzypms.ai.studio/",
+    liveLink: "https://roomzy-student-housing-os.ai.studio/",
     icon: TrendingUp,
     color: '#a371f7',
   },
